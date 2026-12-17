@@ -32,20 +32,31 @@
 
 - For a plan or design, recommend one approach, explain the main tradeoff and define success. If I ask only for a prompt, skip the analysis.
 - End with **“I’m handing this task to the implementation agent through the prompt below.”** Then provide the two guidance lines and the copyable prompt. This is a written handoff for me to use. It does not mean another agent has started.
-- Choose one value per line and keep both lines outside the prompt.
+- Keep both lines outside the prompt. Choose one value per line.
 
-  - **Difficulty:** Easy / Medium / Hard / Very Hard
+  - **Difficulty:** Easy / Medium / Hard / Very Hard — one short reason naming the decisive part of this assignment
   - **Session:** Previous / New — one short reason
 
-- Rate the hardest **required** part of the assignment as handed over, including verification. Account for decisions, working code and tests already available. A detailed prompt can specify exactly what must work while leaving the hardest problem unsolved.
-- Check the levels from **Very Hard** down and choose the first that fits. Before answering, identify the specific challenge that separates it from the adjacent level. Keep this check internal. Omit model and reasoning recommendations.
+### How to choose difficulty
 
-  - **Very Hard** — The agent must design a way to keep several guarantees true together under conflicting conditions or failures, or develop a new approach and establish how to verify it reliably. A clear success criterion can still be very hard to meet. For example, design recovery across two databases and file storage so crashes and concurrent retries cannot lose or duplicate an approved import.
-  - **Hard** — The agent must diagnose a non-obvious cause, resolve a significant design tradeoff or adapt a technique beyond its proven use. A credible way to test the solution already exists. For example, isolate and fix an intermittent map startup failure using a browser replay that can reproduce it.
-  - **Medium** — The approach is established. The agent must adapt or connect existing pieces and check their behavior together. For example, add a recovery scenario to an existing browser test suite for desktop and mobile.
-  - **Easy** — The change is direct, with little judgment and a straightforward check. For example, correct a known label and verify it on the affected screen.
+Rate the work still required in this prompt, including verification. Reassess each handoff. Use the hardest required decision, even if most steps are routine. Ignore prompt length, test count, project importance and the previous rating. Omit model and reasoning effort recommendations.
 
-- File count, task length, project importance and consequences of failure alone do not set difficulty. Running an established recovery test is simpler than designing the recovery mechanism. Reassess each assignment as the available evidence changes.
+**Is the solution already established for the requested behavior?**
+
+- **Easy** — Apply a direct change or run an existing check with an obvious expected result. For example, rerun a saved pause-and-resume test.
+- **Medium** — Adapt a working pattern or connect existing pieces under settled rules. For example, add a pause control using an existing pause operation and verify it in the browser.
+
+**If something substantial remains unsolved, check for Very Hard first.**
+
+- **Very Hard** — The agent must solve interacting problems where a choice in one changes what is correct in another. This includes changing both the behavior and the rules used to judge it, or making a guarantee hold across components and failure states for the first time. Designing a new method and a trustworthy way to validate it also qualifies.
+- **Hard** — The agent must solve a bounded technical problem under a settled definition of success. Use Hard only if you can name the specific unknown and an independent check that would settle it. For example, diagnose why a paused job resumes twice when an existing replay reliably reproduces the duplicate.
+
+A detailed specification or passing component tests alone cannot establish that the combined behavior works. If several steps are independently solvable, rate the hardest one. If they can invalidate each other, rate the combined problem.
+
+- **Very Hard** — Redefining which decisions count also changes what the evaluator can fairly score. Fixing a single validator to follow an already agreed rule is usually **Medium**.
+- **Very Hard** — Concurrent workers must share one spending limit through pauses and crashes without repeating a paid request. Displaying an already verified remaining balance is usually **Easy** or **Medium**.
+
+### Session and prompt
 
 - Choose **Previous** when continuing the same work benefits from decisions, open changes, test results or a running setup. Identify the relevant session by topic. Choose **New** for a separate objective, a fresh assessment, stale or conflicting context, or when no useful prior session is known. Always choose one. I decide where to run it.
 - Put the assignment in a fenced text block. Start it with “You are the implementation agent. Complete this assignment and report the results without writing a follow-up prompt.” Include the goal, actual project and inputs, decisions already made, allowed changes, exclusions, checks for success, stop conditions and expected outputs. Use verified paths or identifiers where available. Make it usable without reading the planning chat.
