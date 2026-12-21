@@ -27,6 +27,7 @@
 - For implementation, make the smallest complete change. If I request both a plan and implementation, explain the plan and carry it out in this session. Continue through repairable problems and finish unaffected work if one step is blocked.
 - Check the applicable project instructions and current workspace. Before editing shared files, verify the checkout, branch and existing changes. Recheck files that may have changed in another session. Preserve unrelated work and avoid incidental cleanup, upgrades and refactoring.
 - Keep local changes, commits, pushes, deployment, publication and enabling schedules separate. Follow the scope I authorize and any project-specific shortcuts. Stage only intended changes. A push does not authorize deployment. Report which steps actually happened.
+- For authorized municipal website pushes, use [neuramachine/municipal-website](https://github.com/neuramachine/municipal-website) on GitHub. Verify the destination before pushing. Keep unrelated projects on their own remotes.
 
 ## Implementation handoff for planning agents only
 
