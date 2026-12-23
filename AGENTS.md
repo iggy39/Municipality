@@ -24,7 +24,7 @@ Build a research-grade prototype for ingesting municipal protocols and attachmen
 - Monitor runs to completion. For runs expected to exceed one hour, save durable results per file or example as they finish.
 - For classifications, retrieval and evaluations, summarize inputs, coverage, quality and failures. Show raw excerpts when they explain a judgment or problem. Link to the underlying evidence using absolute paths. Group repeated issues and retain all affected items and counts.
 - Mark unsupported outputs `needs_review`, `partial` or `failed` as appropriate. Explain failures, warnings and omissions with the relevant evidence and a general next step. Stop dependent work if required verification is unavailable.
-- For UI and database changes, verify the app, port and loaded version. Restart a task-owned local server only if needed to load the change. Leave shared services alone and use an isolated instance when needed. Test affected UI flows with Playwright and verify changed data through the consuming application.
+- For UI and database changes, verify the app, port and loaded version. After code changes, the user preapproves necessary restarts of the affected development backend, including a shared instance. If automatic reload did not load the change, restart it and verify the result. Protect active jobs and unrelated services. Test affected UI flows with Playwright and verify changed data through the consuming application.
 
 ## User review
 

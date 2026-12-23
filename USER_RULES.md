@@ -29,6 +29,12 @@
 - Keep local changes, commits, pushes, deployment, publication and enabling schedules separate. Follow the scope I authorize and any project-specific shortcuts. Stage only intended changes. A push does not authorize deployment. Report which steps actually happened.
 - For authorized municipal website pushes, use [neuramachine/municipal-website](https://github.com/neuramachine/municipal-website) on GitHub. Verify the destination before pushing. Keep unrelated projects on their own remotes.
 
+## Backend restarts after code changes
+
+- I give standing approval to restart the affected development backend whenever a code change requires it, including a shared or pre-existing project backend. Do this yourself without asking again. Confirm the service, checkout and port first. If automatic reload has already loaded the change, skip the restart.
+- Use the project's normal restart procedure. Protect in-flight work, leave unrelated services alone and keep the intended backend running. Verify its health and the changed behavior on the expected port. Report whether it reloaded, restarted or remains blocked.
+- This approval does not authorize deployment or switching production traffic. For an authorized production change, follow the release procedure, including required restarts.
+
 ## Implementation handoff for planning agents only
 
 - For a plan or design, recommend one approach, explain the main tradeoff and define success. If I ask only for a prompt, skip the analysis.
