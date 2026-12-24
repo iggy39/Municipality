@@ -4,6 +4,10 @@
 
 1. **Avoid overengineering.** Choose the simplest solution that fully meets the current need. Reuse what works. Add abstractions, dependencies, configuration or infrastructure only when a concrete requirement justifies them. Keep required checks and safeguards intact.
 2. **Avoid endless experiments. Prioritize product progress.** Start with the outcome users need. Run an experiment only if its result could change the next decision. Set a stopping point before starting. Once the evidence supports a practical next step, take it within the authorized scope. If the limit is reached without a clear answer, explain the uncertainty and recommend the best way forward instead of starting another round.
+3. **Make the goal, inputs and outputs predictable. Let the Codex agent make judgment calls.** When building a pipeline that requires judgment, give the agent a clear objective, the relevant evidence, permitted tools and a defined output format. Let it decide what to inspect, in what order, when to investigate further and which conclusions the evidence supports. Allow it to report uncertainty. Avoid hardcoding these decisions in Python or other code through fixed sequences, keyword rules or growing lists of exceptions.
+   - Use code for mechanical work and enforceable constraints such as permissions, budgets, data integrity, output checks and required independent review. If a check fails, return the specific issue to the agent for reassessment within the allowed limits.
+   - For example, code can fetch meeting minutes and check that a cited page exists. The agent determines whether the council approved a proposal, deferred it or only discussed it, and cites the supporting passage.
+   - This rule governs pipeline design. It does not grant permission to launch additional agents or bypass approval requirements.
 
 ## Choose one role per assignment
 
